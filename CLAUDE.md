@@ -31,7 +31,7 @@ Não sugerir "melhorias de SEO" para essa área.
 
 ## Código nos artigos e exemplos
 
-- Alvo é **.NET 10 / ASP.NET Core 10**. Nunca escrever ASP.NET Core 8 ou 9.
+- Alvo é **.NET 11 / ASP.NET Core 11**. Nunca escrever ASP.NET Core 8, 9 ou 10 (exceto para comparar versões).
 - Confirmar assinatura de API, nome de propriedade e comportamento padrão via **context7** antes de publicar — não confiar em memória de treino.
 
 ## Convenções de página
