@@ -37,7 +37,7 @@
 
   // Linhas do workshop comuns a todas as telas.
   var WORKSHOP_MONO = '14 e 15 de dezembro · 20h · ao vivo · R$ 97';
-  var WORKSHOP_NOTA = 'Os R$ 97 voltam como crédito se você seguir para o Dev .NET IA até 21 de dezembro. Na compra, o ebook Claude Code Essentials 2ª edição. Em 30 de novembro, o Kit Agêntico .NET com o projeto das aulas.';
+  var WORKSHOP_NOTA = 'Os R$ 97 viram crédito na próxima turma do Dev .NET IA. Na compra, o ebook Claude Code Essentials 2ª edição. Em 11 de dezembro, o Kit Agêntico .NET com o projeto das aulas.';
   var WORKSHOP_CTA = { texto: 'Quero minha vaga no workshop · R$ 97', destino: 'workshop' };
   var WORKSHOP_PASSOS = [
     'Noite 1: defina os limites, dê o mapa e os instrumentos, e decole sem plano de voo',
