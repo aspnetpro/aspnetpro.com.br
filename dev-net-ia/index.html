@@ -314,6 +314,10 @@ main code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; color: 
 .compare td.to { color: #d2d8e2; }
 .compare tr:last-child th, .compare tr:last-child td { border-bottom: none; }
 @media (max-width: 640px) { .compare th, .compare td { padding: 12px 14px; font-size: 14px; } }
+.mod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0 0; }
+@media (max-width: 900px) { .mod-grid { grid-template-columns: 1fr; } }
+.mod-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 8px; }
+.mod-desc { color: #8b93a2; font-size: 15px; line-height: 1.55; margin: 8px 0 16px; }
 .block-out { margin: 16px 0 0; padding: 16px 20px; border: 1px dashed var(--accent-2); border-radius: 12px; background: var(--accent-soft); color: #c8cedb; font-size: 15px; line-height: 1.6; }
 .block-out span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
 .credit-box { margin: 22px 0 0; padding: 16px 18px; border: 1px dashed var(--accent-2); border-radius: 12px; background: var(--accent-soft); color: #aab2c0; font-size: 15px; line-height: 1.55; text-align: left; }
@@ -446,29 +450,41 @@ main code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; color: 
 
 <section class="border-top">
   <div class="section-inner">
-    <div class="section-label">// o que você constrói</div>
-    <h2 class="section-title">Um resultado por encontro.</h2>
+    <div class="section-label">// o que você aprende</div>
+    <h2 class="section-title">Claude Code, SDD e um projeto em produção.</h2>
     <p class="section-subtitle">Terças e quartas, 20h, 1h30 cada, todos gravados. Um projeto só do começo ao fim, e cada encontro termina com algo no seu repositório.</p>
-    <div class="block-head"><span>Módulo 1</span> · O agente preparado para o projeto · encontros 1 a 4</div>
-    <div class="learn-list">
-      <div class="learn-item"><span aria-hidden="true">01</span><span><strong>12/01</strong> · Você entende o que o agente faz e define o que ele não pode fazer</span></div>
-      <div class="learn-item"><span aria-hidden="true">02</span><span><strong>13/01</strong> · O agente passa a seguir o seu padrão</span></div>
-      <div class="learn-item"><span aria-hidden="true">03</span><span><strong>19/01</strong> · O que você repetia vira automático</span></div>
-      <div class="learn-item"><span aria-hidden="true">04</span><span><strong>20/01</strong> · Você conecta o agente ao GitHub e à documentação, com limites</span></div>
+    <div class="mod-grid">
+      <div class="card">
+        <div class="mod-num">01</div>
+        <div class="card-title" style="color:#fff;">Claude Code</div>
+        <p class="mod-desc">O que é cada ferramenta do Claude Code, para que serve e como criar as suas.</p>
+        <div class="check-list">
+          <div class="check-item"><span class="check-icon green">✓</span><span class="check-text">Contexto, permissões e modelos</span></div>
+          <div class="check-item"><span class="check-icon green">✓</span><span class="check-text">Commands, skills, hooks, subagents e MCPs, criados por você</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="mod-num">02</div>
+        <div class="card-title" style="color:#fff;">SDD</div>
+        <p class="mod-desc">O desenvolvimento com IA passou de "pedir e aceitar" para especificar antes de gerar código. Você aprende esse método e o pipeline que vamos usar.</p>
+        <div class="check-list">
+          <div class="check-item"><span class="check-icon green">✓</span><span class="check-text">Arquitetura, PRD, plano, testes e review, nessa ordem</span></div>
+          <div class="check-item"><span class="check-icon green">✓</span><span class="check-text">Você monta o seu pipeline com o que aprendeu no Claude Code</span></div>
+          <div class="check-item"><span class="check-icon green">✓</span><span class="check-text">Eu apresento o pipeline que uso nos meus projetos e mostro como customizar</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="mod-num">03</div>
+        <div class="card-title" style="color:#fff;">Projeto</div>
+        <p class="mod-desc">Um projeto ASP.NET Core com EF Core, Identity e API, da arquitetura ao deploy.</p>
+        <div class="check-list">
+          <div class="check-item"><span class="check-icon green">✓</span><span class="check-text">Arquitetura e primeiro PRD</span></div>
+          <div class="check-item"><span class="check-icon green">✓</span><span class="check-text">Deploy no Azure (Web Apps e banco de dados) com GitHub Actions, configurado no começo</span></div>
+          <div class="check-item"><span class="check-icon green">✓</span><span class="check-text">Cada feature passa pelo pipeline e, depois do merge, vai para produção</span></div>
+        </div>
+      </div>
     </div>
-    <div class="block-head"><span>Módulo 2</span> · Da arquitetura ao review · encontros 5, 8 e 9</div>
-    <div class="learn-list">
-      <div class="learn-item"><span aria-hidden="true">05</span><span><strong>26/01</strong> · Você decide as regras antes de existir código</span></div>
-      <div class="learn-item"><span aria-hidden="true">08</span><span><strong>03/02</strong> · A entrega só passa depois do revisor</span></div>
-      <div class="learn-item"><span aria-hidden="true">09</span><span><strong>16/02</strong> · O método vira seu: customizado, com trilha rápida para mudanças pequenas</span></div>
-    </div>
-    <div class="block-head"><span>Módulo 3</span> · Build, deploy e produção · encontros 6, 7 e 10</div>
-    <div class="learn-list">
-      <div class="learn-item"><span aria-hidden="true">06</span><span><strong>27/01</strong> · Build e deploy automatizados com GitHub Actions</span></div>
-      <div class="learn-item"><span aria-hidden="true">07</span><span><strong>02/02</strong> · Você vê o Azure montado: Web App e banco de dados, acessado sem senha</span></div>
-      <div class="learn-item"><span aria-hidden="true">10</span><span><strong>17/02</strong> · Você vê a produção operada: domínio, log, falha e correção</span></div>
-    </div>
-    <p class="block-out"><span>// o azure</span> eu faço ao vivo; você acompanha ou repete depois na sua conta, com o passo a passo.</p>
+    <p class="block-out" style="margin-top:24px;"><span>// o azure</span> eu configuro ao vivo; você acompanha ou repete depois na sua conta, com o passo a passo.</p>
   </div>
 </section>
 
