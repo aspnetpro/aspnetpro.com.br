@@ -45,8 +45,7 @@
     "priceCurrency": "BRL",
     "availability": "https://schema.org/InStock",
     "url": "https://pay.kiwify.com.br/A7MDg1Y",
-    "validFrom": "2026-11-16",
-    "validThrough": "2026-12-14T19:00:00-03:00"
+    "validFrom": "2026-11-16"
   },
   "performer": {
     "@type": "Person",
@@ -461,7 +460,7 @@ section { padding: 84px 0; }
     <div class="cta-note deadline-note" style="margin-top:10px;">requer Claude Pro ou superior (à parte) e SDK do .NET 11</div>
     <div class="hero-credit deadline-note">Os R$ 97 viram crédito na próxima turma do Dev .NET IA.</div>
     <div class="date-tag deadline-note" style="margin-top:16px;">14 e 15 de dezembro · 20h · 2 noites ao vivo</div>
-    <div class="timer-caption">as vendas fecham em</div>
+    <div class="timer-caption">a noite 1 começa em</div>
     <div class="timer">
       <div class="timer-item"><div class="timer-num" id="days">00</div><div class="timer-label">dias</div></div>
       <div class="timer-item"><div class="timer-num" id="hours">00</div><div class="timer-label">horas</div></div>
@@ -785,18 +784,15 @@ section { padding: 84px 0; }
 function pad(n) { return String(n).padStart(2, '0'); }
 var isExpired = false;
 function updateTimer() {
-  var target = new Date('2026-12-14T19:00:00-03:00').getTime();
+  // Contagem até o início da noite 1. Vendas continuam abertas depois (decisão de 2026-12-14).
+  var target = new Date('2026-12-14T20:00:00-03:00').getTime();
   var diff = Math.max(0, target - Date.now());
   if (diff === 0) {
     if (!isExpired) {
       isExpired = true;
-      var timerContainers = document.querySelectorAll('.timer');
-      for (var i = 0; i < timerContainers.length; i++) {
-        timerContainers[i].innerHTML = '<div style="text-align:center;padding:12px 0;color:#f0738a;font-weight:600;font-size:17px;font-family:\'IBM Plex Sans\',sans-serif;">Inscrições encerradas</div>';
-      }
-      var ctas = document.querySelectorAll('.btn-primary, .btn-header');
-      for (var i = 0; i < ctas.length; i++) {
-        ctas[i].style.display = 'none';
+      var els = document.querySelectorAll('.timer, .timer-caption');
+      for (var i = 0; i < els.length; i++) {
+        els[i].style.display = 'none';
       }
     }
     return;
