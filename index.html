@@ -187,6 +187,32 @@ main { flex: 1; }
 .final .ctas { justify-content: center; }
 </style>
 
+<!-- Troca por horário: workshop até 15/12 21h, Dev .NET IA depois; preço de R$ 997 a partir de 21/12 -->
+<style>
+html:not(.fase-treinamento) [data-fase="treinamento"] { display: none !important; }
+html.fase-treinamento [data-fase="workshop"] { display: none !important; }
+.preco-997 { display: none; }
+html.preco-cheio .preco-697 { display: none; }
+html.preco-cheio .preco-997 { display: inline; }
+</style>
+<script>
+(function () {
+  var html = document.documentElement;
+  var treinamento = new Date('2026-12-15T21:00:00-03:00').getTime();
+  var precoCheio = new Date('2026-12-20T23:59:59-03:00').getTime();
+  function aplicar() {
+    var agora = Date.now();
+    if (agora >= treinamento) html.classList.add('fase-treinamento');
+    if (agora > precoCheio) html.classList.add('preco-cheio');
+  }
+  aplicar();
+  [treinamento, precoCheio].forEach(function (t) {
+    var falta = t - Date.now();
+    if (falta > 0 && falta < 2147483647) setTimeout(aplicar, falta + 1000);
+  });
+})();
+</script>
+
 <!-- Tracking: consentimento LGPD + GA4 + Meta Pixel (assets/js/track.js) -->
 <script>window.ASPNETPRO_TRACK = {pixel: true};</script>
 <script src="/assets/js/track.js"></script>
@@ -212,10 +238,12 @@ main { flex: 1; }
       <h1>Cursos e mentoria de .NET com IA <span>pra dev que quer ser sênior.</span></h1>
       <p class="hero-lead">Cursos, palestras e conteúdo de quem desenvolve software há 20 anos e usa IA agêntica todo dia em sistemas .NET em produção. Você define os limites, a IA executa e você só aceita o que verificou.</p>
       <div class="ctas">
-        <a href="/workshop-dev-net-ia/" class="ui-btn ui-btn--primary ui-btn--lg" data-select-item="workshop-dev-net-ia" data-item-name="Workshop Dev .NET IA">Quero minha vaga no workshop · R$ 97</a>
+        <a href="/workshop-dev-net-ia/" class="ui-btn ui-btn--primary ui-btn--lg" data-fase="workshop" data-select-item="workshop-dev-net-ia" data-item-name="Workshop Dev .NET IA">Quero minha vaga no workshop · R$ 97</a>
+        <a href="/dev-net-ia/" class="ui-btn ui-btn--primary ui-btn--lg" data-fase="treinamento" data-select-item="dev-net-ia" data-item-name="Dev .NET IA">Quero entrar na turma 1 · <span class="preco-697">R$ 697</span><span class="preco-997">R$ 997</span></a>
         <a href="/quiz-dev-net-ia/?utm_source=site&amp;utm_medium=home&amp;utm_campaign=dev-net-ia-dez26" class="ui-btn ui-btn--ghost ui-btn--lg" data-select-item="quiz-dev-net-ia" data-item-name="Quiz Dev .NET IA">Fazer o quiz de 5 minutos</a>
       </div>
-      <p class="hero-note">Workshop Dev .NET IA · 14 e 15 de dezembro · 20h · ao vivo</p>
+      <p class="hero-note" data-fase="workshop">Workshop Dev .NET IA · 14 e 15 de dezembro · 20h · ao vivo</p>
+      <p class="hero-note" data-fase="treinamento">Dev .NET IA · treinamento ao vivo · 8 encontros · terças e quartas · 20h · de 12/01 a 03/02/2027</p>
     </div>
     <div class="hero-photo">
       <img src="/mentoria-dev-net-ia/images/michel.png" alt="Michel Banagouro" width="408" height="611">
@@ -227,7 +255,8 @@ main { flex: 1; }
   <div class="container">
     <p class="eyebrow">// para você, dev</p>
     <h2 class="block-title">De passageiro a piloto. <span>O quiz mostra onde você começa.</span></h2>
-    <p class="block-lead">Dois degraus: descubra onde você está e depois pilote pela primeira vez num projeto pronto.</p>
+    <p class="block-lead" data-fase="workshop">Dois degraus: descubra onde você está e depois pilote pela primeira vez num projeto pronto.</p>
+    <p class="block-lead" data-fase="treinamento">Dois degraus: descubra onde você está e depois construa um projeto ASP.NET Core com IA, da arquitetura ao deploy.</p>
       <div class="trail-wrap">
       <ol class="trail">
         <li class="trail-step">
@@ -244,8 +273,17 @@ main { flex: 1; }
         </li>
         <li class="trail-step">
           <span class="trail-num" aria-hidden="true">2</span>
-          <p class="trail-q">Pilote pela primeira vez<small>Num projeto que vem pronto</small></p>
-          <a href="/workshop-dev-net-ia/" id="card-workshop" data-select-item="workshop-dev-net-ia" data-item-name="Workshop Dev .NET IA">
+          <p class="trail-q" data-fase="workshop">Pilote pela primeira vez<small>Num projeto que vem pronto</small></p>
+          <p class="trail-q" data-fase="treinamento">Pilote um projeto do zero ao deploy<small>Treinamento ao vivo, turma 1</small></p>
+          <a href="/dev-net-ia/" id="card-dev-net-ia" data-fase="treinamento" data-select-item="dev-net-ia" data-item-name="Dev .NET IA">
+            <div class="card card--goal">
+              <div class="card-badge"><span style="width:7px;height:7px;border-radius:50%;background:#6ee7a8;display:inline-block;"></span> Turma 1 · inscrições abertas</div>
+              <h2>Dev .NET IA</h2>
+              <p>Treinamento ao vivo de engenharia agêntica em .NET: um projeto ASP.NET Core da arquitetura ao deploy, com Claude Code, testes, review e deploy automatizado no GitHub Actions e Azure Web Apps. 8 encontros · terças e quartas · 20h · de 12/01 a 03/02/2027.</p>
+              <span class="btn">Quero entrar na turma 1 →</span>
+            </div>
+          </a>
+          <a href="/workshop-dev-net-ia/" id="card-workshop" data-fase="workshop" data-select-item="workshop-dev-net-ia" data-item-name="Workshop Dev .NET IA">
             <div class="card card--goal">
               <div class="card-badge"><span style="width:7px;height:7px;border-radius:50%;background:#6ee7a8;display:inline-block;"></span> Inscrições abertas</div>
               <h2>Workshop Dev .NET IA</h2>
