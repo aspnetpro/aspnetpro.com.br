@@ -322,16 +322,12 @@ main code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; color: 
 .block-out span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
 .credit-box { margin: 22px 0 0; padding: 16px 18px; border: 1px dashed var(--accent-2); border-radius: 12px; background: var(--accent-soft); color: #aab2c0; font-size: 15px; line-height: 1.55; text-align: left; }
 .credit-box strong { color: var(--accent); }
-.depo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 34px 0 0; }
-@media (max-width: 900px) { .depo-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .depo-grid { grid-template-columns: 1fr; } }
-.depo-card { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; background: #13161d; border: 1px solid #232834; border-radius: 14px; padding: 24px; }
-.depo-card blockquote { margin: 0; color: #d2d8e2; font-size: 15px; line-height: 1.65; }
-.depo-card figcaption { display: flex; flex-direction: column; gap: 4px; }
-.depo-card figcaption strong { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; color: #fff; }
-.depo-card figcaption span:not(.sr-only) { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b93a2; }
-.depo-card figcaption a { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); text-decoration: none; margin-top: 6px; }
-.depo-card figcaption a:hover { text-decoration: underline; }
+.depo-grid { columns: 2; column-gap: 16px; margin: 34px 0 0; }
+@media (max-width: 800px) { .depo-grid { columns: 1; } }
+.depo-print { margin: 0 0 16px; break-inside: avoid; background: #13161d; border: 1px solid #232834; border-radius: 14px; overflow: hidden; }
+.depo-print:hover { border-color: var(--accent-2); }
+.depo-print img { display: block; width: 100%; height: auto; }
+.depo-print figcaption { padding: 12px 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b93a2; }
 </style>
 
 <!-- Tracking: consentimento LGPD + GA4 + Meta Pixel (assets/js/track.js) -->
@@ -512,33 +508,29 @@ main code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; color: 
 
 <section id="depoimentos" class="border-top">
   <div class="section-inner">
-    <div class="section-label">// quem já fez comigo</div>
-    <h2 class="section-title">O que dizem os alunos da mentoria e do workshop.</h2>
+    <div class="section-label">// quem já fez a mentoria</div>
+    <h2 class="section-title">O que dizem os alunos da mentoria.</h2>
     <p class="section-subtitle">A mentoria foi outro formato: 12 encontros, cada aluno no próprio projeto. O Dev .NET IA são 8 encontros, com um projeto comum a todos.</p>
     <div class="depo-grid">
-      <figure class="depo-card">
-        <blockquote>Antes, eu já utilizava essas ferramentas no dia a dia, mas de uma forma muito mais bruta, sem um processo bem definido […] O grande diferencial foi aprender a conduzir a IA como parte do processo de desenvolvimento, e não simplesmente como uma ferramenta para gerar código</blockquote>
-        <figcaption><strong>Alex Soares</strong><span>Mentoria Dev .NET IA · turma fundadora</span><a href="/dev-net-ia/images/depoimentos/alex-soares.png" target="_blank" rel="noopener">ver mensagem original<span class="sr-only"> de Alex Soares</span> →</a></figcaption>
+      <figure class="depo-print">
+        <a href="/dev-net-ia/images/depoimentos/alex-soares.png" target="_blank" rel="noopener"><img src="/dev-net-ia/images/depoimentos/alex-soares.png" alt="Mensagem de Alex Soares, aluno da mentoria" width="717" height="471" loading="lazy"></a>
+        <figcaption>Alex Soares · mentoria</figcaption>
       </figure>
-      <figure class="depo-card">
-        <blockquote>A maior mudança veio com o SDD (Spec-Driven Development). Passei a trabalhar com um método mais estruturado, confiável e seguro. Com esse processo, consegui desenvolver até em uma tecnologia com a qual nunca tinha trabalhado nem estudado.</blockquote>
-        <figcaption><strong>Filippe Melo</strong><span>Mentoria Dev .NET IA · turma fundadora</span><a href="/dev-net-ia/images/depoimentos/filipe-melo.png" target="_blank" rel="noopener">ver mensagem original<span class="sr-only"> de Filippe Melo</span> →</a></figcaption>
+      <figure class="depo-print">
+        <a href="/dev-net-ia/images/depoimentos/filipe-melo.png" target="_blank" rel="noopener"><img src="/dev-net-ia/images/depoimentos/filipe-melo.png" alt="Mensagem de Filippe Melo, aluno da mentoria" width="686" height="427" loading="lazy"></a>
+        <figcaption>Filippe Melo · mentoria</figcaption>
       </figure>
-      <figure class="depo-card">
-        <blockquote>O grande diferencial foi entender que a qualidade do resultado vem da qualidade da especificação. O método me deu estrutura, previsibilidade e confiança para entregar mais em menos tempo.</blockquote>
-        <figcaption><strong>Lucas C.</strong><span>Mentoria Dev .NET IA · turma fundadora</span><a href="/dev-net-ia/images/depoimentos/lucas-c.png" target="_blank" rel="noopener">ver mensagem original<span class="sr-only"> de Lucas C.</span> →</a></figcaption>
+      <figure class="depo-print">
+        <a href="/dev-net-ia/images/depoimentos/lucas-c.png" target="_blank" rel="noopener"><img src="/dev-net-ia/images/depoimentos/lucas-c.png" alt="Mensagem de Lucas C., aluno da mentoria" width="710" height="647" loading="lazy"></a>
+        <figcaption>Lucas C. · mentoria</figcaption>
       </figure>
-      <figure class="depo-card">
-        <blockquote>O que mais fez a diferença foi todo o conteúdo relacionado aos fundamentos para trabalhar com IA agêntica, aliado aos exercícios propostos para cada um deles.</blockquote>
-        <figcaption><strong>Thiago Barcelos</strong><span>Mentoria Dev .NET IA · turma fundadora</span><a href="/dev-net-ia/images/depoimentos/thiago-barcelos.png" target="_blank" rel="noopener">ver mensagem original<span class="sr-only"> de Thiago Barcelos</span> →</a></figcaption>
+      <figure class="depo-print">
+        <a href="/dev-net-ia/images/depoimentos/thiago-barcelos.png" target="_blank" rel="noopener"><img src="/dev-net-ia/images/depoimentos/thiago-barcelos.png" alt="Mensagem de Thiago Barcelos, aluno da mentoria" width="692" height="646" loading="lazy"></a>
+        <figcaption>Thiago Barcelos · mentoria</figcaption>
       </figure>
-      <figure class="depo-card">
-        <blockquote>Sua excelente estrutura, abrangendo do básico ao avançado, proporcionou o alicerce técnico e as boas práticas que me permitiram iniciar a construção de uma Fábrica de Software Agêntica dentro da empresa</blockquote>
-        <figcaption><strong>Mauricio</strong><span>Mentoria Dev .NET IA · turma fundadora</span><a href="/dev-net-ia/images/depoimentos/mauricio.png" target="_blank" rel="noopener">ver mensagem original<span class="sr-only"> de Mauricio</span> →</a></figcaption>
-      </figure>
-      <figure class="depo-card">
-        <blockquote>Quando comecei a ver os comandos simples, escolhendo uma ferramenta para cada tipo de serviço/etapa do projeto, automaticamente eu subi o nível da "régua" […]</blockquote>
-        <figcaption><strong>Getúlio Castro Jr</strong><span>Workshop · edição 1</span><a href="/dev-net-ia/images/depoimentos/getulio.png" target="_blank" rel="noopener">ver mensagem original<span class="sr-only"> de Getúlio Castro Jr</span> →</a></figcaption>
+      <figure class="depo-print">
+        <a href="/dev-net-ia/images/depoimentos/mauricio.png" target="_blank" rel="noopener"><img src="/dev-net-ia/images/depoimentos/mauricio.png" alt="Mensagem de Mauricio, aluno da mentoria" width="705" height="337" loading="lazy"></a>
+        <figcaption>Mauricio · mentoria</figcaption>
       </figure>
     </div>
   </div>
