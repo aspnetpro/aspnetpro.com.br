@@ -36,12 +36,12 @@
   var ROTULO_PASSO = '// seu convite';
 
   // Linhas do workshop comuns a todas as telas.
-  var WORKSHOP_MONO = '14 e 15 de dezembro · 20h · ao vivo · R$ 97';
-  var WORKSHOP_NOTA = 'Os R$ 97 viram crédito na próxima turma do Dev .NET IA. Na compra, o ebook Claude Code Essentials 2ª edição. Em 11 de dezembro, o Kit Agêntico .NET com o projeto das aulas.';
-  var WORKSHOP_CTA = { texto: 'Quero minha vaga no workshop · R$ 97', destino: 'workshop' };
+  var WORKSHOP_MONO = 'gravado · 2 partes · cerca de 3h · R$ 97';
+  var WORKSHOP_NOTA = 'Os R$ 97 viram crédito na turma 1 do Dev .NET IA, com inscrições até 11 de janeiro. Na compra, o ebook Claude Code Essentials 2ª edição e o Kit Agêntico .NET com o projeto das aulas.';
+  var WORKSHOP_CTA = { texto: 'Assistir ao workshop · R$ 97', destino: 'workshop' };
   var WORKSHOP_PASSOS = [
-    'Noite 1: defina os limites, dê o mapa e os instrumentos, e decole sem plano de voo',
-    'Noite 2: trace o plano de voo e faça o checklist antes do pouso'
+    'Parte 1: modelos, contexto, permissões e a feature feita num prompt só',
+    'Parte 2: a mesma feature com spec, plano, execução e revisão'
   ];
 
   // Uma tela por perfil.
@@ -51,7 +51,7 @@
       texto: 'Você usa IA para consultar e gerar trechos de código. O agente ainda não trabalha com você do pedido até a entrega.',
       oferta: {
         convite: 'Saia do banco do passageiro. Venha pilotar.',
-        texto: 'Em 2 noites ao vivo você troca o pede, cola e torce por um processo: você define os limites, a IA executa e você só aceita o que verificou. A mesma feature .NET duas vezes, no prompt solto e com SDD, e no fim você decide em qual assinaria embaixo.'
+        texto: 'No workshop gravado você troca o pede, cola e torce por um processo: você define os limites, a IA executa e você só aceita o que verificou. A mesma feature .NET duas vezes, no prompt solto e com SDD, e no fim você decide em qual assinaria embaixo.'
       }
     },
     'piloto-sem-checklist': {
@@ -59,7 +59,7 @@
       texto: 'Você já usa o agente no dia a dia e entrega rápido. Falta processo: spec antes do código, testes que definem o pronto e revisão do que o agente fez.',
       oferta: {
         convite: 'O checklist que falta está no workshop.',
-        texto: 'Você já pilota. Em 2 noites ao vivo você faz a mesma feature .NET duas vezes, no pede-e-ajusta e com SDD, e conta no repositório quantas decisões o agente tomou sozinho em cada uma.'
+        texto: 'Você já pilota. No workshop gravado você faz a mesma feature .NET duas vezes, no pede-e-ajusta e com SDD, e conta no repositório quantas decisões o agente tomou sozinho em cada uma.'
       }
     },
     'piloto-com-checklist': {
@@ -67,7 +67,7 @@
       texto: 'Você já tem processo: contexto, plano e revisão aparecem no seu trabalho com o agente. Só que ele ainda não cobre todas as etapas. As barras abaixo mostram onde ele afrouxa.',
       oferta: {
         convite: 'Checklist bom é o que você segue em todo voo.',
-        texto: 'Em 2 noites ao vivo você faz a mesma feature .NET sem spec e com SDD (spec, plano, testes e verificação) e vê, decisão por decisão, onde o agente decide sozinho quando uma etapa fica de fora.'
+        texto: 'No workshop gravado você faz a mesma feature .NET sem spec e com SDD (spec, plano, testes e verificação) e vê, decisão por decisão, onde o agente decide sozinho quando uma etapa fica de fora.'
       }
     },
     'comandante': {
@@ -75,7 +75,7 @@
       texto: 'Você conduz o agente com processo, do contexto à verificação. O próximo passo é levar esse padrão para o time: configuração versionada no repositório, o mesmo fluxo para todos e o CI barrando o que não passa.',
       oferta: {
         convite: 'Comandante também voa com checklist.',
-        texto: 'Em 2 noites ao vivo você faz a mesma feature .NET sem spec e com SDD (spec, plano, testes e verificação) e compara as duas versões, decisão por decisão. Sai com os comandos /spec, /plano e /verificar do kit para usar no seu projeto.'
+        texto: 'No workshop gravado você faz a mesma feature .NET sem spec e com SDD (spec, plano, testes e verificação) e compara as duas versões, decisão por decisão. Sai com os comandos /spec, /plano e /verificar do kit para usar no seu projeto.'
       }
     }
   };
@@ -136,7 +136,7 @@
   // Complemento da oferta por projeto (P4) e por nível (P1). A oferta é sempre o workshop.
   var PROJETO = {
     nao: 'Não tem projeto real agora? O workshop usa o Kit Agêntico .NET, o projeto das aulas: você pratica guiado e leva o fluxo pronto para o primeiro projeto que aparecer.',
-    com_prazo: 'Com prazo, o que você vê na primeira noite já serve para a próxima feature do seu projeto real.'
+    com_prazo: 'Com prazo, o que você vê na parte 1 já serve para a próxima feature do seu projeto real.'
   };
   var NIVEL = {
     lead: 'Como tech lead, o ganho maior está no time: instruções e commands versionados no repositório, hooks que barram o que é proibido e verificação no CI.'
@@ -234,7 +234,7 @@
     titulo: 'Não encontrei o seu resultado',
     texto: 'O link pode ter sido cortado ou alterado. Faça o quiz para ver o seu perfil. Leva uns 5 minutos.',
     cta: { texto: 'Fazer o quiz', href: LINKS.quiz },
-    secundario: { texto: 'Ou veja direto o Workshop Dev .NET IA, 14 e 15 de dezembro', href: comUtm(LINKS.workshop, 'sem-resultado') }
+    secundario: { texto: 'Ou veja direto o Workshop Dev .NET IA gravado', href: comUtm(LINKS.workshop, 'sem-resultado') }
   };
 
   return {
